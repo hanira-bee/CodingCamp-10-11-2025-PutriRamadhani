@@ -7,7 +7,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterBtn = document.getElementById('filter-btn');
     const filterSelect = document.getElementById('filter-select');
 
-    let tasks = [];
+    // Load tasks from localStorage on app start
+    let tasks = JSON.parse(localStorage.getItem('todoTasks')) || [];
+
+    // Function to save tasks to localStorage
+    function saveTasksToStorage() {
+        localStorage.setItem('todoTasks', JSON.stringify(tasks));
+    }
 
     // Render tasks in table
     function renderTasks() {
@@ -55,6 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             statusSelect.addEventListener('change', () => {
                 task.status = statusSelect.value;
+                saveTasksToStorage(); // Save when status changes
             });
 
             // Actions (Edit and Delete)
@@ -109,16 +116,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     task.name = newTaskName;
                     task.dueDate = newDueDate;
+                    saveTasksToStorage(); // Save when editing
 
                     isEditing = false;
                     editBtn.textContent = 'Edit';
-
                     renderTasks();
                 }
             });
 
             deleteBtn.addEventListener('click', () => {
                 tasks.splice(idx, 1);
+                saveTasksToStorage(); // Save when deleting
                 renderTasks();
             });
 
@@ -142,6 +150,8 @@ document.addEventListener('DOMContentLoaded', () => {
             status: 'not-yet'
         });
 
+        saveTasksToStorage(); // Save new task
+
         taskInput.value = '';
         dueDateInput.value = '';
 
@@ -157,6 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
     deleteAllBtn.addEventListener('click', () => {
         if (confirm('Are you sure you want to delete all tasks?')) {
             tasks = [];
+            saveTasksToStorage(); // Clear localStorage
             renderTasks();
         }
     });
@@ -166,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
         filterSelect.classList.toggle('hidden');
     });
 
-    // Filter and sort tasks
+    // Filter and sort tasks (sorting doesn't change data, just display order)
     filterSelect.addEventListener('change', () => {
         if (filterSelect.value === 'nearest') {
             tasks.sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate));
@@ -182,6 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const order = {'not-yet': 1, 'on-going': 2, 'done': 3};
             tasks.sort((a, b) => order[a.status] - order[b.status]);
         }
+        // Note: Sorting doesn't need to save to localStorage since it's just display order
         renderTasks();
     });
 
