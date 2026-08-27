@@ -18,7 +18,7 @@ Perfect for those who tend to forget things. Made with **HTML, CSS, dan JavaScri
 - actions for edit and delete one task
 
 ## ✨ Link to use directly
-tap the image to open the page ↓
-[![Screenshot](https://raw.githubusercontent.com/hanira-bee/CodingCamp-10Nov25-PutriRamadhani/main/screenshot.PNG)](https://hanira-bee.github.io/CodingCamp-10Nov25-PutriRamadhani/)
+- tap the image to open the page ↓
+- [![Screenshot](https://raw.githubusercontent.com/hanira-bee/CodingCamp-10Nov25-PutriRamadhani/main/screenshot.PNG)](https://hanira-bee.github.io/CodingCamp-10Nov25-PutriRamadhani/)
 
 🎀 don't forget to star the repo if you find this project helpful! 
